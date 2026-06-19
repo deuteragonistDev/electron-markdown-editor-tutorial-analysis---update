@@ -1,21 +1,17 @@
-import {chrome} from '../../electron-vendors.config.json';
-import {join} from 'path';
-import { builtinModules } from 'module';
-import {defineConfig} from 'vite';
-import {loadAndSetEnv} from '../../scripts/loadAndSetEnv.mjs';
+const { join } = require('path');
+const { builtinModules } = require('module');
+const { readFileSync } = require('fs');
 
 const PACKAGE_ROOT = __dirname;
 
-/**
- * Vite looks for `.env.[mode]` files only in `PACKAGE_ROOT` directory.
- * Therefore, you must manually load and set the environment variables from the root directory above
- */
-loadAndSetEnv(process.env.MODE, process.cwd());
+// Lê o arquivo JSON de forma segura sem quebrar o Vite antigo
+const configPath = join(__dirname, '../../electron-vendors.config.json');
+const config = JSON.parse(readFileSync(configPath, 'utf8'));
 
 /**
- * @see https://vitejs.dev/config/
+ * @see https://vitejs.dev
  */
-export default defineConfig({
+module.exports = {
   root: PACKAGE_ROOT,
   resolve: {
     alias: {
@@ -24,7 +20,7 @@ export default defineConfig({
   },
   build: {
     sourcemap: 'inline',
-    target: `chrome${chrome}`,
+    target: `chrome${config.chrome}`, // Puxa a versão correta do Chrome para a Preload
     outDir: 'dist',
     assetsDir: '.',
     minify: process.env.MODE === 'development' ? false : 'terser',
@@ -50,4 +46,4 @@ export default defineConfig({
     },
     emptyOutDir: true,
   },
-});
+};

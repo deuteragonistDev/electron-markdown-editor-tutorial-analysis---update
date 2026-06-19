@@ -1,0 +1,12 @@
+# Coloque o Project Key que o SonarQube gerou para este novo projeto
+sonar.projectKey=Electron_editor 
+sonar.projectName=Electron Markdown Editor QA
+
+# Onde está o código
+sonar.sources=.
+
+# URL do SonarQube local
+sonar.host.url=http://host.docker.internal:9000
+
+# Coloque o novo Token que o SonarQube gerou
+sonar.token=Electron_editor

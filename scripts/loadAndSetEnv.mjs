@@ -1,5 +1,16 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
-const {loadEnv} = require('vite')
+import { defineConfig, loadEnv } from 'vite';
+
+export default defineConfig(({ mode }) => {
+  // Carrega as variáveis de ambiente com base no diretório raiz e no modo atual
+  const env = loadEnv(mode, process.cwd(), '');
+  
+  return {
+    define: {
+      __APP_ENV__: JSON.stringify(env.APP_ENV)
+    }
+  };
+});
 
 /**
  * Load variables from `.env.[mode]` files in cwd
